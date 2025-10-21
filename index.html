@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crypto Pro Trader's Handbook</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root {
+        --color-brand-yellow: #FFD000;
+        --color-brand-cyan: #08D9D6;
+        --color-primary: #0D0D0D;
+        --color-secondary: #1A1A1A;
+        --color-tertiary: #2A2A2A;
+        --color-text-primary: #F0F0F0;
+        --color-text-secondary: #A0A0A0;
+        --color-text-muted: #666666;
+        --color-border: #3D3D3D;
+        --color-dot-pattern: rgba(8, 217, 214, 0.05);
+        --color-chat-bubble-user: #FFD000;
+        --color-chat-bubble-user-text: #0D0D0D;
+        --color-chat-bubble-ai: #2A2A2A;
+        --color-chat-bubble-ai-text: #F0F0F0;
+      }
+      body {
+        background-color: var(--color-primary);
+        color: var(--color-text-primary);
+        background-image: radial-gradient(circle at 1px 1px, var(--color-dot-pattern) 1px, transparent 0);
+        background-size: 25px 25px;
+      }
+    </style>
+    <script>
+      tailwind.config = {
+        darkMode: 'class', // Enable dark mode using a class
+        theme: {
+          extend: {
+            colors: {
+              'brand-yellow': 'var(--color-brand-yellow)',
+              'brand-cyan': 'var(--color-brand-cyan)',
+              primary: 'var(--color-primary)',
+              secondary: 'var(--color-secondary)',
+              tertiary: 'var(--color-tertiary)',
+              'text-primary': 'var(--color-text-primary)',
+              'text-secondary': 'var(--color-text-secondary)',
+              'text-muted': 'var(--color-text-muted)',
+              'border-color': 'var(--color-border)',
+              'chat-bubble-user': 'var(--color-chat-bubble-user)',
+              'chat-bubble-user-text': 'var(--color-chat-bubble-user-text)',
+              'chat-bubble-ai': 'var(--color-chat-bubble-ai)',
+              'chat-bubble-ai-text': 'var(--color-chat-bubble-ai-text)',
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            animation: {
+              'glow': 'glow 2.5s ease-in-out infinite alternate',
+              'glow-text': 'glowText 3s ease-in-out infinite alternate',
+              'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'fade-in-message': 'fadeInMessage 0.5s ease-out forwards',
+              'pulse-dot': 'pulseDot 1.4s infinite ease-in-out both',
+              'hover': 'hover 20s linear infinite alternate',
+              'blink': 'blink 1s step-end infinite',
+            },
+            keyframes: {
+              glow: {
+                'from': { 'box-shadow': '0 0 5px #FFD000, 0 0 10px #08D9D6, 0 0 5px #FFD000 inset, 0 0 10px #08D9D6 inset' },
+                'to': { 'box-shadow': '0 0 15px #FFD000, 0 0 25px #08D9D6, 0 0 15px #FFD000 inset, 0 0 25px #08D9D6 inset' }
+              },
+              glowText: {
+                '0%, 100%': {
+                    'text-shadow': '0 0 10px #FFD000, 0 0 20px #08D9D6'
+                },
+                '50%': {
+                    'text-shadow': '0 0 15px #FFD000, 0 0 25px #08D9D6'
+                }
+              },
+              fadeInMessage: {
+                '0%': { opacity: '0', transform: 'translateY(10px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              pulseDot: {
+                '0%, 80%, 100%': { transform: 'scale(0)', opacity: '0.5' },
+                '40%': { transform: 'scale(1.0)', opacity: '1' }
+              },
+              hover: {
+                '0%': { transform: 'translate(0px, 0px) scale(1) rotate(0deg)' },
+                '25%': { transform: 'translate(40px, -60px) scale(1.1) rotate(5deg)' },
+                '50%': { transform: 'translate(-40px, 40px) scale(0.9) rotate(-5deg)' },
+                '75%': { transform: 'translate(60px, 80px) scale(1.2) rotate(10deg)' },
+                '100%': { transform: 'translate(0px, 0px) scale(1) rotate(0deg)' },
+              },
+              blink: {
+                '50%': { opacity: '0' },
+              }
+            },
+            typography: (theme) => ({
+              DEFAULT: {
+                css: {
+                  color: 'var(--color-text-secondary)',
+                  a: {
+                    color: 'var(--color-brand-yellow)',
+                    transition: 'color 0.3s ease',
+                    '&:hover': {
+                      color: 'var(--color-brand-cyan)',
+                    },
+                  },
+                  h1: { color: 'var(--color-text-primary)' },
+                  h2: { color: 'var(--color-text-primary)' },
+                  h3: { color: 'var(--color-text-primary)' },
+                  h4: { color: 'var(--color-text-primary)' },
+                  strong: { color: 'var(--color-text-primary)' },
+                  code: { 
+                    color: 'var(--color-text-primary)',
+                    backgroundColor: 'var(--color-tertiary)',
+                    padding: '0.2em 0.4em',
+                    borderRadius: '0.25rem',
+                  },
+                  'code::before': { content: '""' },
+                  'code::after': { content: '""' },
+                  pre: {
+                     color: 'var(--color-text-primary)',
+                     backgroundColor: 'var(--color-tertiary)',
+                  },
+                  'ul > li::marker': {
+                      color: 'var(--color-brand-yellow)',
+                  },
+                },
+              },
+              invert: {
+                 css: {
+                  color: 'var(--color-text-secondary)',
+                  a: {
+                    color: 'var(--color-brand-yellow)',
+                    transition: 'color 0.3s ease',
+                    '&:hover': {
+                      color: 'var(--color-brand-cyan)',
+                    },
+                  },
+                  h1: { color: 'var(--color-text-primary)' },
+                  h2: { color: 'var(--color-text-primary)' },
+                  h3: { color: 'var(--color-text-primary)' },
+                  h4: { color: 'var(--color-text-primary)' },
+                  strong: { color: 'var(--color-text-primary)' },
+                  code: { 
+                    color: 'var(--color-text-primary)',
+                    backgroundColor: 'var(--color-tertiary)',
+                  },
+                   pre: {
+                     color: 'var(--color-text-primary)',
+                     backgroundColor: 'var(--color-tertiary)',
+                  },
+                  'ul > li::marker': {
+                      color: 'var(--color-brand-yellow)',
+                  },
+                }
+              }
+            }),
+          }
+        }
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.1.1/",
+    "react": "https://esm.sh/react@^19.1.1",
+    "react-dom/": "https://esm.sh/react-dom@^19.1.1/",
+    "express": "https://esm.sh/express@^5.1.0",
+    "cors": "https://esm.sh/cors@^2.8.5",
+    "dotenv/": "https://esm.sh/dotenv@^17.2.1/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.14.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
